@@ -4032,13 +4032,15 @@ bool TestSceneAndAssetMemoryCounters() {
 
     AssetManager& am = AssetManager::Get();
     am.Clear();
-    (void)am.GetCubeMesh();
+    auto mesh = am.GetCubeMesh();
     if (!Check(am.GetEstimatedAssetCpuBytes() > 0, "asset CPU estimate after builtin mesh"))
         return false;
     if (!Check(am.GetEstimatedAssetCpuBytesByType(AssetType::Mesh) > 0, "per-type mesh bucket"))
         return false;
+    mesh->SetGeometry({}, {}, {});
     am.Clear();
-    if (!Check(am.GetEstimatedAssetCpuBytes() == 0, "asset CPU zero after Clear"))
+    if (!Check(am.GetEstimatedAssetCpuBytes() == 0 && am.GetEstimatedAssetCpuBytesByType(AssetType::Mesh) == 0,
+               "asset CPU total and mesh bucket zero after Clear"))
         return false;
     return true;
 }

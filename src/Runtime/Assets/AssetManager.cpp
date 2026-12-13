@@ -957,9 +957,9 @@ void AssetManager::Clear() {
     m_TaskScope.CancelAndWait();
     std::lock_guard<std::recursive_mutex> lock(m_Mutex);
     Logger::Info("[AssetManager] Clearing all assets (", m_Cache.size(), ")");
-    for (auto& kv : m_Cache) {
-        ReleaseAssetMemoryFor(*kv.second);
-    }
+    // Assets can change size after registration, so subtracting current estimates can leave a residue.
+    m_AssetCpuTotalBytes = 0;
+    m_AssetCpuBytesByType.fill(0);
     m_Cache.clear();
     m_PathToID.clear();
     m_SourceWriteTimes.clear();
