@@ -14,6 +14,7 @@
 #include "Renderer/EngineShaderCatalog.h"
 #include "Renderer/RenderBackendRegistry.h"
 #include "Renderer/ShaderManager.h"
+#include "RuntimeModule/RuntimeModule.h"
 #include "UI/Render/UIDrawList.h"
 
 #include <cstddef>
@@ -496,6 +497,7 @@ private:
 };
 
 int Run(int argc, char** argv) {
+    InitializeMyEngineRuntimeModules();
     fs::path projectRoot = fs::current_path(), kit;
     std::string sceneArgument, backendArgument;
     unsigned smoke = 0;
